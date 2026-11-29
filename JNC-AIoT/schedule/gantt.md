@@ -1,7 +1,7 @@
 # 執行甘特圖（Mermaid 版）
 
-> 由 `scripts/build_gantt.py` 從 `tasks.csv` 產生，資料日期 2026-11-29。
-> 進度 9/36（25%），距 12/1 截止 2 天。
+> 由 `scripts/build_gantt.py` 從 `tasks.csv` 產生，資料日期 2026-11-30。
+> 進度 9/36（25%），距 12/1 截止 1 天。
 > 互動版請開 [gantt.html](gantt.html)。
 
 ```mermaid
