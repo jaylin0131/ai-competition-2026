@@ -1,0 +1,15 @@
+<section id="fault">
+<p class="eyebrow">04 安全設計</p>
+<h2 class="title">系統失效時，改走安全規則</h2>
+<div class="modes">
+<div class="mode rise"><p class="when">低風險且已驗證</p><p class="what">自動執行</p></div>
+<div class="mode rise" style="--i:1"><p class="when">中、高風險</p><p class="what">人工確認</p></div>
+<div class="mode fb rise" style="--i:2"><p class="when">系統失效</p><p class="what">Fallback</p></div>
+</div>
+<div class="example rise" style="--i:3">
+<p class="tag">現場注入故障：主機斷線</p>
+<p>系統無法判斷水質 → PLC 維持增氧機運轉，同時派人檢查主機</p>
+</div>
+<p class="quote">AI 只提出建議，安全連鎖留在 PLC。</p>
+<aside>我們也可以現場注入故障。主機斷線時，系統無法判斷水質，就改走安全規則：由 PLC 維持增氧機運轉，同時派人檢查主機。AI 只提出建議，安全連鎖留在 PLC。（操作：側欄「注入故障」選「主機斷線」→「決策與工單」第一筆顯示 Fallback）</aside>
+</section>

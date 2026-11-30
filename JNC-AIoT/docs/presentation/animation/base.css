@@ -1,0 +1,15 @@
+#stage { --ground:#F4F7F5; --main:#0F6E6C; --second:#0E2A33; --accent:#E08A2E; color:var(--second); font-family:var(--sans, system-ui, sans-serif) }
+.ground { position:absolute; inset:0; background:var(--ground) }
+.words { position:absolute; margin:0; display:flex; flex-direction:column; gap:20px } .words > * { margin:0 }
+.line { font-family:var(--display, var(--sans, system-ui, sans-serif)); font-size:84px; line-height:1.15; font-weight:700 } .sub { font-size:36px; line-height:1.5 }
+#stage { --paper2:color-mix(in srgb, var(--ground) 88%, var(--main)); --card:color-mix(in srgb, var(--ground) 60%, white); --line:color-mix(in srgb, var(--ground) 75%, var(--main)); --muted:color-mix(in srgb, var(--second) 78%, var(--ground)); --water:color-mix(in srgb, var(--main) 55%, var(--ground)); --deep:color-mix(in srgb, var(--main) 70%, var(--second)); --bank:color-mix(in srgb, var(--main) 30%, var(--second)); --warn:color-mix(in srgb, var(--accent) 80%, var(--second)) }
+.art { position:absolute; inset:0; width:100%; height:100%; overflow:visible }
+.eyebrow { font-size:30px; font-weight:700; color:var(--main); letter-spacing:3px }
+.panel { position:absolute; background:var(--card); border:2px solid var(--line); border-radius:24px; padding:32px 36px; box-shadow:0 18px 40px rgba(0,0,0,.08); display:flex; flex-direction:column; gap:18px }
+.panel h3 { margin:0; font-size:34px; font-weight:700 }
+.pill { display:inline-block; padding:8px 22px; border-radius:40px; font-size:28px; font-weight:700; background:var(--second); color:var(--ground) }
+.cap { font-size:26px; line-height:1.55; color:var(--muted) }
+.num { font-variant-numeric:tabular-nums; font-weight:800; letter-spacing:-1px }
+.crit { position:absolute; right:110px; top:50px; margin:0; padding:10px 26px; border-radius:30px; background:var(--card); border:2px solid var(--line); font-size:26px; font-weight:700; color:var(--main) }
+.subs { position:absolute; left:0; right:0; bottom:0; height:132px; background:color-mix(in srgb, var(--second) 92%, transparent) }
+.subs p { position:absolute; left:120px; right:120px; top:0; bottom:0; margin:0; display:flex; align-items:center; justify-content:center; text-align:center; font-size:38px; line-height:1.4; color:var(--ground); font-weight:500 }

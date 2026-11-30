@@ -1,0 +1,18 @@
+<section id="feedback" class="alt">
+<p class="eyebrow">06 執行回饋與再學習</p>
+<h2 class="title">執行之後，回頭驗證再學習</h2>
+<div class="flow">
+<div class="fstep rise"><p class="k">STEP 1</p><h3>人工核准</h3><p>中風險決策由人確認</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="fstep rise" style="--i:1"><p class="k">STEP 2</p><h3>送 SCADA 執行</h3><p>目前為模擬執行</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="fstep rise" style="--i:2"><p class="k">STEP 3</p><h3>6 小時後驗證</h3><p>預警有沒有成真、3 小時後溶氧</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="fstep rise" style="--i:3"><p class="k">STEP 4</p><h3>重新學習</h3><p>依結果調整參數 α、β</p></div>
+</div>
+<div class="gate rise" style="--i:4">
+<p class="g1">驗證門檻：成本比最好的基準省 5% 以上，才放行自動執行</p>
+<p class="g2">目前省 1% → 維持人工確認</p>
+</div>
+<aside>核准後模擬送到 SCADA 執行。六小時後，系統檢查預警有沒有成真，再依結果重新學習參數。成本沒有比基準省下百分之五以上，就不放行自動執行。（操作：按「核准」→ 側欄「後 1 h ▶」按 6 次 →「執行回饋」→「重新學習」）</aside>
+</section>

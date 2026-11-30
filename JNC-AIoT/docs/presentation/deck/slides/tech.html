@@ -1,0 +1,22 @@
+<section id="tech" class="alt">
+<p class="eyebrow">07 程式架構與實作規模</p>
+<h2 class="title" style="margin-bottom:40px">感測、資料、AI、控制，一條管線串起來</h2>
+<div class="row2">
+<table class="mods">
+<tr><th style="width:28%">模組</th><th style="width:72%">負責</th></tr>
+<tr><td>common</td><td>資料回放、清洗、基準、管線快取</td></tr>
+<tr><td>state</td><td>狀態辨識</td></tr>
+<tr><td>diagnose</td><td>三探頭可信度、EWMA 管制圖、Isolation Forest</td></tr>
+<tr><td>forecast</td><td>GBDT 溶氧預測、設備健康度</td></tr>
+<tr><td>decide</td><td>決策引擎、九欄決策、工單</td></tr>
+<tr><td>backtest</td><td>回測、閉環模擬、執行回饋與再學習</td></tr>
+<tr><td>app</td><td>Streamlit 平台，六個分頁</td></tr>
+</table>
+<div class="figs">
+<div class="fig rise"><p class="v num">~4,800</p><p class="l">行 Python</p></div>
+<div class="fig rise" style="--i:1"><p class="v num">8</p><p class="l">個模組（含腳本）</p></div>
+<div class="fig rise" style="--i:2"><p class="v num">15</p><p class="l">項自動化測試，包含「中、高風險不可自動執行」</p></div>
+</div>
+</div>
+<aside>從感測資料回放、清洗，到可信度判斷、預測、決策、回測與平台，全部在同一條管線裡，約 4,800 行 Python、15 項自動化測試。跨域指的是 IoT 感測、資料處理、AI 模型與 PLC／SCADA 控制邏輯整合在一起。</aside>
+</section>
