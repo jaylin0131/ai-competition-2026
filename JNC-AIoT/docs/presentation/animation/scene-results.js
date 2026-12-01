@@ -7,7 +7,7 @@ kit.scene('results', {
     this.subs = W.subs(kit, [
       [0.4, 6.5, '歷史資料中的九個已知故障全部抓到，'],
       [6.5, 10.5, '合成故障召回率九成一。'],
-      [10.5, 17.8, '我們也照實說明：用電相同時，AI 只比調好的固定門檻略好。'],
+      [10.5, 17.8, '用電相同時，AI 只比調好的固定門檻略好。'],
     ]);
     const dots = Array.from({ length: 9 }, () => '<div class="rs-dot"><div class="rs-in"></div></div>').join('');
     kit.stage.append(kit.h('<div class="ground" style="background:var(--paper2)">' +
