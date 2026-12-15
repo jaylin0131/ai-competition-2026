@@ -1,0 +1,58 @@
+.ops-banner {
+    background: linear-gradient(105deg, #092833, #12454a);
+    border: 1px solid #28756e;
+    border-radius: 16px;
+    color: #ebfff8;
+    padding: clamp(1.2rem, 3vw, 2.5rem);
+}
+
+.ops-banner h1 {
+    color: inherit;
+    line-height: 1.15;
+    margin: .3rem 0 .5rem;
+    padding: 0;
+    font-size: clamp(1.8rem, 4vw, 3.25rem);
+}
+
+.ops-banner p {
+    margin: 0;
+    color: #bde4dc;
+}
+
+.ops-kicker {
+    font-size: .85rem;
+    font-weight: 700;
+    letter-spacing: .07em;
+}
+
+.ops-tiles {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .65rem;
+    margin: .8rem 0 0;
+    padding: 0;
+}
+
+.ops-tiles > div {
+    background: #152e3a;
+    border: 1px solid #285263;
+    border-radius: 10px;
+    color: #effbf8;
+    padding: .65rem .85rem;
+}
+
+.ops-tiles dt {
+    color: #b8d4d8;
+    font-size: .84rem;
+}
+
+.ops-tiles dd {
+    font-size: clamp(1.05rem, 2.1vw, 1.5rem);
+    font-weight: 700;
+    margin: .25rem 0 0;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 720px) {
+    .ops-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
