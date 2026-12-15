@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="銘祥 AIoT 魚塭預測維護與異常診斷展示平台">
+  <title>銘祥 AIoT｜魚塭運維戰情室</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="demo-data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳至主要內容</a>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="銘祥 AIoT，總覽">
+        <span class="brand-mark" aria-hidden="true">≈</span>
+        <span><strong>銘祥 AIoT</strong><small>運維管理平台</small></span>
+      </a>
+      <div class="side-body">
+        <div class="side-label">運維工作台</div>
+        <nav aria-label="運維頁面" class="nav">
+          <a href="#overview" data-view="overview"><span aria-hidden="true">▦</span>戰情總覽</a>
+          <a href="#monitor" data-view="monitor"><span aria-hidden="true">⌁</span>監測與診斷</a>
+          <a href="#orders" data-view="orders"><span aria-hidden="true">▤</span>決策與工單 <small id="nav-count" hidden></small></a>
+          <a href="#results" data-view="results"><span aria-hidden="true">▥</span>成效驗證</a>
+        </nav>
+      </div>
+      <div class="side-bottom">
+        <div class="side-status"><span class="status-dot teal"></span><div><strong>離線展示</strong><small>模擬資料 · 本機操作</small></div></div>
+        <div class="side-credit">JNC-AIoT <span>·</span> 2026 競賽展示</div>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="breadcrumb"><span>運維工作台</span><span aria-hidden="true">/</span><strong id="crumb">戰情總覽</strong></div>
+        <span class="demo-label"><span class="status-dot teal"></span>展示模式</span>
+      </header>
+
+      <main id="main" class="main" tabindex="-1">
+        <div class="page-heading">
+          <div><h1 id="page-title">魚塭運維戰情室</h1><p id="page-description">掌握水質、設備健康與維護決策。</p></div>
+          <label class="scenario-control">展示情境<select id="scenario" aria-describedby="scenario-help"></select></label>
+        </div>
+        <p id="scenario-help" class="sr-only"></p>
+        <p id="announcement" class="sr-only" role="status"></p>
+
+        <section id="hero" class="hero" aria-labelledby="site-title">
+          <div class="hero-copy">
+            <p class="site-code"><span class="status-dot teal"></span>養殖場域 <span>／</span> POND</p>
+            <h2 id="site-title">水質與設備監測</h2>
+            <p id="scenario-summary"></p>
+            <div class="hero-meta"><span id="hero-status" class="pill"></span><span id="frame-time"></span></div>
+          </div>
+          <div class="image-caption">魚塭示意影像</div>
+        </section>
+
+        <section id="metrics" class="metrics" aria-label="場域指標"></section>
+
+        <div id="monitoring" class="monitoring">
+          <section class="panel chart-panel" aria-labelledby="chart-title">
+            <div class="panel-heading">
+              <div><h2 id="chart-title">溶氧趨勢與預測</h2><p>融合 DO · mg/L</p></div>
+              <div class="segmented" role="group" aria-label="歷史趨勢範圍">
+                <button type="button" data-hours="12" aria-pressed="false">12 小時</button>
+                <button type="button" data-hours="24" aria-pressed="true">24 小時</button>
+              </div>
+            </div>
+            <div class="chart-legend" aria-hidden="true"><span><i></i>模擬歷史</span><span><i></i>未來 6 小時</span><span><i></i>低氧門檻</span></div>
+            <div class="chart-wrap"><canvas id="trend" role="img" aria-label="溶氧趨勢圖"></canvas></div>
+            <div id="chart-summary" class="chart-summary"></div>
+          </section>
+
+          <section class="panel alert-panel" aria-labelledby="alert-title">
+            <div class="panel-heading"><div><h2 id="alert-title">預警與異常</h2><p>目前展示畫面的判讀結果</p></div><span id="alert-count" class="pill"></span></div>
+            <div id="alerts" class="alerts"></div>
+            <a class="panel-link" id="alert-link" href="#monitor">查看探頭診斷 <span aria-hidden="true">→</span></a>
+          </section>
+        </div>
+
+        <section id="sensors" class="panel lower-panel" aria-labelledby="sensor-title">
+          <div class="panel-heading"><div><h2 id="sensor-title">溶氧探頭健康</h2><p id="sensor-summary"></p></div><span id="sensor-count" class="pill neutral"></span></div>
+          <div id="probe-cards" class="probe-grid"></div>
+        </section>
+
+        <section id="decisions" class="panel lower-panel" aria-labelledby="decisions-title">
+          <div class="panel-heading"><div><h2 id="decisions-title">標準決策與工單</h2><p>依優先級排列。操作會記錄在本機展示紀錄。</p></div><button type="button" id="export-decisions" class="button subtle">匯出決策 JSON</button></div>
+          <div id="decision-list" class="decision-list"></div>
+        </section>
+
+        <section id="records" class="panel lower-panel" aria-labelledby="records-title">
+          <div class="panel-heading"><div><h2 id="records-title">執行回饋</h2><p>人工確認後，平台可登錄模擬執行結果。</p></div></div>
+          <div id="record-list"></div>
+        </section>
+
+        <section id="results" class="panel lower-panel results" aria-labelledby="results-title" hidden>
+          <div class="panel-heading"><div><h2 id="results-title">魚塭樣本外回測</h2><p>2026/07/15–09/28 · 原專案 2026/11/26 成效驗證報告</p></div></div>
+          <div class="result-grid">
+            <article><span>已知故障偵測</span><strong>9 / 9</strong><p>已知事件採弱標籤。</p></article>
+            <article><span>合成故障召回率</span><strong>91<small>%</small></strong><p>43 次注入，精確率 32%。</p></article>
+            <article><span>低氧平均提前預警</span><strong>5.8 <small>小時</small></strong><p>15 個事件中預警 80%，每週誤報 2.6 次。</p></article>
+          </div>
+          <h3>溶氧預測誤差</h3>
+          <div class="table-scroll"><table><thead><tr><th scope="col">模型 MAE（mg/L）</th><th scope="col">1 小時</th><th scope="col">3 小時</th><th scope="col">6 小時</th></tr></thead><tbody>
+            <tr><th scope="row">梯度提升模型</th><td>0.161</td><td>0.195</td><td>0.219</td></tr>
+            <tr><th scope="row">持續法基準</th><td>0.180</td><td>0.214</td><td>0.247</td></tr>
+          </tbody></table></div>
+          <h3>探頭排除與增氧的運維取捨</h3>
+          <p class="result-note">在相同固定門檻下，排除故障探頭後，無效告警的工程估計值由 286 小時降至 0。預測性增氧在同一估計條件下，把低溶氧時數由固定門檻的 142 小時降至 125 小時，同時增加約 7% 用電。再學習後的成本改善為 1.0%，低於 5% 驗證門檻，展示中的預測性增氧須人工確認。</p>
+        </section>
+
+        <footer class="footer"><span>銘祥 AIoT · 魚塭預測維護與異常診斷</span><span>展示操作全程模擬</span></footer>
+        <noscript>請啟用 JavaScript 以查看情境、圖表與工單。</noscript>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="decision-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-heading"><div><p id="dialog-id" class="eyebrow"></p><h2 id="dialog-title"></h2></div><button type="button" id="close-dialog" class="button subtle" aria-label="關閉決策詳情" autofocus>×</button></div>
+    <div id="dialog-content"></div>
+    <div id="dialog-actions" class="dialog-actions"></div>
+  </dialog>
+</body>
+</html>
