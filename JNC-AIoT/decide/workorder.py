@@ -62,8 +62,10 @@ PROMPT = ("把下面的養殖場決策改寫成給現場人員看的一段繁體
 def ollama_generate(model: str, text: str, timeout: float | None = None) -> dict:
     """呼叫本機 Ollama。回傳 Ollama 的完整回應（response、eval_count、eval_duration 等，測速用）。"""
     timeout = timeout or float(os.environ.get("JNC_LLM_TIMEOUT", "180"))
-    body = {"model": model, "prompt": PROMPT + text, "stream": False, "options": {"temperature": 0.2}}
-    req = urllib.request.Request("http://localhost:11434/api/generate", data=json.dumps(body).encode(),
+    temperature = float(os.environ.get("JNC_LLM_TEMPERATURE", "0.2"))
+    body = {"model": model, "prompt": PROMPT + text, "stream": False, "options": {"temperature": temperature}}
+    port = int(os.environ.get("JNC_OLLAMA_PORT", "11434"))
+    req = urllib.request.Request(f"http://localhost:{port}/api/generate", data=json.dumps(body).encode(),
                                  headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.loads(r.read())
